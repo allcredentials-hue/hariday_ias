@@ -109,38 +109,42 @@ const CareerPage = () => {
 
             {/* Hero Section */}
             <section id="hero" className="px-4 md:px-20 lg:px-28 py-3 animate-section">
-                <div className="relative overflow-hidden bg-gradient-to-br from-[#6B0F0F] via-[#7a1a1a] to-[#8B2A2A] rounded-3xl p-10 md:p-16 text-white shadow-2xl">
-                    {/* Animated Background Pattern */}
-                    <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl"></div>
-                    <div className="absolute bottom-0 left-0 w-64 h-64 bg-red-400/10 rounded-full blur-3xl"></div>
+                <div className="relative overflow-hidden rounded-3xl p-10 md:p-16 bg-[#F5E6D3] border border-[#E8D5BE] shadow-sm">
+                    {/* Soft Background Pattern */}
+                    <div className="absolute -top-20 -right-20 w-80 h-80 bg-[#E8C9A8]/30 rounded-full blur-3xl"></div>
+                    <div className="absolute -bottom-20 -left-20 w-72 h-72 bg-[#D9B8A8]/20 rounded-full blur-3xl"></div>
 
                     <div className="relative z-10">
-                        <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-medium">
-                            <Sparkles size={16} className="animate-pulse" />
+                        <div className="inline-flex items-center gap-2 bg-white/60 px-4 py-2 rounded-full text-[#6B0F0F] text-sm font-medium border border-[#E4CCB4]">
+                            <Sparkles size={16} />
                             We're Hiring
-                            <Sparkles size={16} className="animate-pulse" />
+                            <Sparkles size={16} />
                         </div>
 
-                        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mt-6 leading-tight">
+                        <h1 className="text-2xl md:text-4xl lg:text-5xl font-bold mt-4 leading-tight text-[#6B0F0F]">
                             Build The Future
                             <br />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 to-orange-200">
+                            <span className="text-[#8B3A3A]">
                                 Of Education
                             </span>
                         </h1>
 
-                        <p className="mt-5 text-lg md:text-xl text-gray-200 max-w-2xl leading-relaxed">
+                        <p className="mt-2 md:mt-5 text-lg md:text-xl text-[#6F5549] max-w-2xl leading-relaxed">
                             Join our passionate team and help thousands of students
                             achieve their dreams through quality education and
                             mentorship.
                         </p>
 
-                        <div className="flex flex-wrap gap-4 mt-8">
-                            <button className="group bg-white text-[#6B0F0F] font-semibold px-8 py-3.5 rounded-xl hover:shadow-xl transition-all duration-300 hover:scale-105">
+                        <div className="flex flex-wrap gap-4 mt-5">
+                            <button className="group bg-[#6B0F0F] text-white font-semibold px-8 py-3.5 rounded-xl hover:bg-[#7D2020] hover:shadow-lg transition-all duration-300">
                                 View Open Positions
-                                <ArrowRight size={18} className="inline ml-2 group-hover:translate-x-1 transition-transform" />
+                                <ArrowRight
+                                    size={18}
+                                    className="inline ml-2 group-hover:translate-x-1 transition-transform"
+                                />
                             </button>
-                            <button className="border-2 border-white/40 text-white font-semibold px-8 py-3.5 rounded-xl hover:bg-white/10 transition-all duration-300">
+
+                            <button className="border border-[#6B0F0F]/30 text-[#6B0F0F] font-semibold px-8 py-3.5 rounded-xl hover:bg-[#6B0F0F]/5 transition-all duration-300">
                                 Join Our Team
                             </button>
                         </div>
@@ -152,20 +156,17 @@ const CareerPage = () => {
             {/* Why Join Us */}
             <section id="why-join" className="px-4 md:px-20 lg:px-28 animate-section">
                 <div className="text-center">
-                    <div className="inline-flex items-center gap-2 bg-[#6B0F0F]/10 px-4 py-1 rounded-full text-[#6B0F0F] text-sm font-medium mb-2">
-                        <Rocket size={16} />
-                        Why Join Us
-                    </div>
-                    <h2 className="text-4xl md:text-5xl font-bold text-[#6B0F0F]">
+
+                    <h2 className="text-3xl md:text-4xl font-bold text-[#6B0F0F] mt-4">
                         Why Hriday IAS?
                     </h2>
-                    <p className="text-[#7C5A4F] mt-2 max-w-2xl mx-auto text-lg">
+                    <p className="text-[#7C5A4F] mt-1 max-w-2xl mx-auto text-base">
                         Be part of a mission-driven organization dedicated to shaping
                         future leaders and civil servants.
                     </p>
                 </div>
 
-                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
                     {[
                         { icon: GraduationCap, title: "Learning Culture", desc: "Continuous learning and professional development" },
                         { icon: Users, title: "Great Team", desc: "Work alongside talented educators and mentors" },
@@ -191,16 +192,12 @@ const CareerPage = () => {
             </section>
 
             {/* Open Positions */}
-            <section id="positions" className="px-4 md:px-20 lg:px-28 py-6 bg-white/50 backdrop-blur-sm animate-section">
+            <section id="positions" className="px-4 md:px-20 lg:px-28 py-3 bg-white/50 backdrop-blur-sm animate-section">
                 <div className="text-center">
-                    <div className="inline-flex items-center gap-2 bg-[#6B0F0F]/10 px-4 py-2 rounded-full text-[#6B0F0F] text-sm font-medium mb-4">
-                        <Briefcase size={16} />
-                        Careers
-                    </div>
-                    <h2 className="text-4xl md:text-5xl font-bold text-[#6B0F0F]">
+                    <h2 className="text-3xl md:text-4xl font-bold text-[#6B0F0F] mt-2">
                         Current Openings
                     </h2>
-                    <p className="text-[#7C5A4F] mt-3 max-w-2xl mx-auto text-lg">
+                    <p className="text-[#7C5A4F] mt-2 max-w-2xl mx-auto text-lg">
                         Find your perfect role and start making a difference today
                     </p>
                 </div>
@@ -265,21 +262,18 @@ const CareerPage = () => {
 
             {/* Benefits */}
             <section id="benefits" className="px-4 md:px-20 lg:px-28">
-                <div className="bg-white rounded-2xl p-10 md:p-16 shadow-2xl">
+                <div className="bg-white rounded-2xl p-2 md:p-5 shadow-2xl">
                     <div className="text-center">
-                        <div className="inline-flex items-center gap-2 bg-[#6B0F0F]/10 px-4 py-2 rounded-full text-[#6B0F0F] text-sm font-medium mb-4">
-                            <Gift size={16} />
-                            Perks & Benefits
-                        </div>
-                        <h2 className="text-4xl md:text-5xl font-bold text-[#6B0F0F]">
+
+                        <h2 className="text-2xl md:text-4xl font-bold text-[#6B0F0F]">
                             Employee Benefits
                         </h2>
-                        <p className="text-[#7C5A4F] mt-3 max-w-2xl mx-auto text-lg">
+                        <p className="text-[#7C5A4F] mt-2 max-w-2xl mx-auto text-lg">
                             We care about our employees' well-being and professional growth
                         </p>
                     </div>
 
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
                         {benefits.map((item, index) => (
                             <div
                                 key={index}
@@ -303,21 +297,18 @@ const CareerPage = () => {
             </section>
 
             {/* Hiring Process */}
-            <section id="hiring" className="px-4 md:px-20 lg:px-28 py-10 bg-white/50 backdrop-blur-sm ">
+            <section id="hiring" className="px-4 md:px-20 lg:px-28 py-5 bg-white/50 backdrop-blur-sm ">
                 <div className="text-center">
-                    <div className="inline-flex items-center gap-2 bg-[#6B0F0F]/10 px-4 py-2 rounded-full text-[#6B0F0F] text-sm font-medium mb-4">
-                        <Zap size={16} />
-                        Process
-                    </div>
-                    <h2 className="text-4xl md:text-5xl font-bold text-[#6B0F0F]">
+
+                    <h2 className="text-3xl md:text-4xl font-bold text-[#6B0F0F]">
                         Our Hiring Process
                     </h2>
-                    <p className="text-[#7C5A4F] mt-3 max-w-2xl mx-auto text-lg">
+                    <p className="text-[#7C5A4F] mt-2 max-w-2xl mx-auto text-lg">
                         A simple and transparent journey to join our team
                     </p>
                 </div>
 
-                <div className="grid md:grid-cols-4 gap-6 mt-12">
+                <div className="grid md:grid-cols-4 gap-6 mt-8">
                     {[
                         { step: "Apply", icon: Mail, desc: "Submit your application online" },
                         { step: "Screening", icon: Users, desc: "Initial review and shortlisting" },
@@ -349,30 +340,33 @@ const CareerPage = () => {
             </section>
 
             {/* Resume CTA */}
-            <section id="cta" className="px-4 md:px-20 lg:px-28 pb-20 animate-section">
-                <div className="relative overflow-hidden bg-gradient-to-br from-[#6B0F0F] to-[#8B2A2A] rounded-3xl p-10 md:p-16 text-center text-white shadow-2xl">
-                    <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl"></div>
-                    <div className="absolute bottom-0 left-0 w-48 h-48 bg-red-400/10 rounded-full blur-3xl"></div>
+            <section id="cta" className="mt-6 px-4 md:px-20 lg:px-28 pb-20 animate-section">
+                <div className="relative overflow-hidden bg-[#F5E6D3] border border-[#E8D5BE] rounded-3xl p-10 md:p-16 text-center shadow-sm">
+                    <div className="absolute top-0 right-0 w-64 h-64 bg-[#E8C9A8]/25 rounded-full blur-3xl"></div>
+                    <div className="absolute bottom-0 left-0 w-48 h-48 bg-[#D9B8A8]/20 rounded-full blur-3xl"></div>
 
                     <div className="relative z-10">
-                        <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-medium mb-6">
+                        <div className="inline-flex items-center gap-2 bg-white/60 border border-[#E4CCB4] px-4 py-2 rounded-full text-[#6B0F0F] text-sm font-medium mb-6">
                             <Upload size={16} />
                             Still Looking?
                         </div>
 
-                        <h2 className="text-4xl md:text-5xl font-bold">
+                        <h2 className="text-3xl md:text-4xl font-bold text-[#6B0F0F]">
                             Didn't Find Your Role?
                         </h2>
 
-                        <p className="mt-4 text-gray-200 max-w-2xl mx-auto text-lg">
-                            Send us your resume and we'll contact you when a
-                            suitable opportunity becomes available.
+                        <p className="mt-3 text-[#6F5549] max-w-2xl mx-auto text-lg">
+                            Send us your resume and we'll contact you when a suitable
+                            opportunity becomes available.
                         </p>
 
-                        <button className="group mt-8 bg-white text-[#6B0F0F] px-8 py-3.5 rounded-xl font-semibold hover:shadow-2xl transition-all duration-300 hover:scale-105 inline-flex items-center gap-2">
+                        <button className="group mt-6 bg-[#6B0F0F] text-white px-8 py-3.5 rounded-xl font-semibold hover:bg-[#7D2020] hover:shadow-lg transition-all duration-300 inline-flex items-center gap-2">
                             <Upload size={18} />
                             Upload Resume
-                            <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+                            <ArrowRight
+                                size={18}
+                                className="group-hover:translate-x-1 transition-transform"
+                            />
                         </button>
                     </div>
                 </div>

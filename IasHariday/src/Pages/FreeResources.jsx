@@ -80,7 +80,7 @@ const FreeResources = () => {
                         return (
                             <div
                                 key={resource.id}
-                                className='min-h-[220px] flex flex-col justify-between bg-[#FFFAF3] rounded-2xl p-5 transition-all duration-500 hover:-translate-y-1 shadow-sm hover:shadow-md hover:shadow-[#6B0F0F]/10 border border-transparent hover:border-[#E7D5CA]'
+                                className='min-h-[220px] flex flex-col justify-between bg-[#FFFAF3] rounded-2xl p-5 transition-all duration-500 hover:-translate-y-1 shadow-sm hover:shadow-sm hover:shadow-[#6B0F0F]/10 border border-transparent hover:border-[#E7D5CA]'
                             >
 
                                 {/* Top Content */}

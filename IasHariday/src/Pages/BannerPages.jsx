@@ -1,11 +1,11 @@
 import React from 'react'
-import banner from '../assets/Images/Banner12345.png'
+import banner from '../assets/Images/Ias5.png'
 
 const BannerPages = () => {
     return (
         <>
             <div className=''>
-                <div className="w-full h-[200px] md:h-[500px] bg-[#f5f5f5] flex items-center justify-center overflow-hidden">
+                <div className="w-full h-[400px] md:h-[850px] bg-[#f5f5f5] flex items-center justify-center overflow-hidden">
                     <img
                         src={banner}
                         alt="Banner"

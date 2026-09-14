@@ -64,7 +64,7 @@ const Courses = () => {
                     <div className='flex items-center gap-1'>
 
                       {/* STARS */}
-                      <div className='flex items-center'>
+                      {/* <div className='flex items-center'>
                         {[1, 2, 3, 4, 5].map((star) => {
                           const rating = Number(course.average_rating || 0);
 
@@ -93,17 +93,17 @@ const Courses = () => {
                             />
                           );
                         })}
-                      </div>
+                      </div> */}
 
                       {/* RATING */}
-                      <span className='font-semibold text-[#6B0F0F] text-sm'>
+                      {/* <span className='font-semibold text-[#6B0F0F] text-sm'>
                         {Number(course.average_rating || 0).toFixed(1)}
-                      </span>
+                      </span> */}
 
                     </div>
 
                     {/* RIGHT - START DATE */}
-                    <div className="bg-[#FFF4EA] border border-[#F1DED0] px-1.5 py-1 rounded-xl flex items-center gap-0.5 shadow-sm w-fit shrink-0 whitespace-nowrap">
+                    {/* <div className="bg-[#FFF4EA] border border-[#F1DED0] px-1.5 py-1 rounded-xl flex items-center gap-0.5 shadow-sm w-fit shrink-0 whitespace-nowrap">
                       <span className='text-xs font-medium uppercase tracking-wide text-[#B08968] block md:hidden'>
                         Start :
                       </span>
@@ -118,11 +118,11 @@ const Courses = () => {
                           }
                         )}
                       </span>
-                    </div>
+                    </div> */}
 
                   </div>
                   {/* Title */}
-                  <h2 className='text-lg font-bold mt-1 text-[#6B0F0F] line-clamp-2 min-h-[56px]'>
+                  <h2 className='text-lg font-bold text-[#6B0F0F] line-clamp-2 min-h-[30px]'>
                     {course.title}
                   </h2>
 

@@ -19,12 +19,13 @@ const Navbar = () => {
     }, []);
 
     const navLinks = [
-        { name: "Courses", path: "/courses" },
-        { name: "From Director", path: "/about" },
-        { name: "faculty", path: "/mentor" },
-        { name: "UPSC Roadmap", path: "/upsc-roadmap" },
-        { name: "Blog", path: "/blog" },
         { name: "About Us", path: "/about_page" },
+        { name: "From Director", path: "/about" },
+        { name: "Courses", path: "/courses" },
+        { name: "UPSC Roadmap", path: "/upsc-roadmap" },
+        { name: "faculty", path: "/mentor" },
+        { name: "Gallery", path: "/gallery" },
+        { name: "Blog", path: "/blog" },
         { name: "Contact", path: "/contact" },
         { name: "Career", path: "career" },
     ];

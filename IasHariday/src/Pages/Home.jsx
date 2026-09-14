@@ -21,7 +21,7 @@ const Home = () => {
                 <Expert/>
                 <SuccessStory/>
                 <BannerPages/>
-                <FAQPage/>
+                {/* <FAQPage/> */}
                 <FreeResources/>
                 <HomeBlog/>
                 <BannerPage2/>

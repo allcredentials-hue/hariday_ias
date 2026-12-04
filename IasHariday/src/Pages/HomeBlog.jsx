@@ -50,7 +50,7 @@ const HomeBlog = () => {
                         <div
                             key={item._id}
                             onClick={() => navigate(`/blog/${item._id}`)}
-                            className="flex flex-col sm:flex-row gap-4 bg-[#FFFAF3] p-3 rounded-lg transition-all duration-300 cursor-pointer mb-2 shadow-sm  hover:shadow-md 
+                            className="flex flex-col sm:flex-row gap-4 bg-[#FFFAF3] p-3 rounded-lg transition-all duration-300 cursor-pointer mb-2 shadow-sm  hover:shadow-sm 
                         hover:shadow-[#6B0F0F]/20">
 
                             {/* Left Side Image */}

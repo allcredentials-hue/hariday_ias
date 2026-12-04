@@ -1,13 +1,15 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react'
-import { Autoplay } from 'swiper/modules'
 import 'swiper/css'
 import { useDispatch, useSelector } from 'react-redux'
 import { getAllReviews } from '../Redux/Slicer/reviewSlice'
-import { FaStar, FaStarHalfAlt, FaRegStar } from "react-icons/fa";
+import { FaStar, FaStarHalfAlt, FaRegStar } from "react-icons/fa"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 
 const SuccessStory = () => {
     const dispatch = useDispatch()
+    const swiperRef = useRef(null)
+
     const { reviews, loading, errors } = useSelector(
         (state) => state.review
     )
@@ -17,36 +19,29 @@ const SuccessStory = () => {
     }, [dispatch])
 
     return (
-        <section className='py-6'>
+        <section className='py-3'>
             {/* Heading */}
             <div className='text-center px-5'>
                 <h1 className='text-3xl md:text-4xl font-bold'>
                     What Our <span className='text-[#6B0F0F]'>Students Say</span>
                 </h1>
+
                 <p className='text-[#7C5A4F] mt-3 text-sm sm:text-base max-w-3xl mx-auto leading-relaxed'>
                     Real feedback from UPSC aspirants who have experienced the guidance, mentorship, and learning environment at <span className='underline text-[#6B0F0F]'>HRIDAY IAS.</span>
                 </p>
             </div>
 
-            <div className='mt-8 px-5 md:px-10 lg:px-16'>
+            <div className="mt-8 px-5 md:px-10 lg:px-16">
                 <Swiper
-                    modules={[Autoplay]}
+                    onSwiper={(swiper) => {
+                        swiperRef.current = swiper
+                    }}
                     spaceBetween={30}
                     loop={true}
-                    autoplay={{
-                        delay: 2500,
-                        disableOnInteraction: false,
-                    }}
                     breakpoints={{
-                        0: {
-                            slidesPerView: 1,
-                        },
-                        768: {
-                            slidesPerView: 2,
-                        },
-                        1024: {
-                            slidesPerView: 4,
-                        },
+                        0: { slidesPerView: 1 },
+                        768: { slidesPerView: 2 },
+                        1024: { slidesPerView: 4 },
                     }}
                 >
                     {reviews?.map((story) => (
@@ -55,22 +50,37 @@ const SuccessStory = () => {
                         </SwiperSlide>
                     ))}
                 </Swiper>
+
+                <div className="flex justify-center items-center gap-3 mt-1">
+                    <button
+                        onClick={() => swiperRef.current?.slidePrev()}
+                        className="w-10 h-10 md:w-11 md:h-11 rounded-full border border-[#6B0F0F]/20 bg-[#FDF6EC] text-[#6B0F0F] flex items-center justify-center hover:bg-[#6B0F0F] hover:text-white transition-all duration-300"
+                        aria-label="Previous reviews"
+                    >
+                        <ChevronLeft size={20} />
+                    </button>
+
+                    <button
+                        onClick={() => swiperRef.current?.slideNext()}
+                        className="w-10 h-10 md:w-11 md:h-11 rounded-full border border-[#6B0F0F]/20 bg-[#FDF6EC] text-[#6B0F0F] flex items-center justify-center hover:bg-[#6B0F0F] hover:text-white transition-all duration-300"
+                        aria-label="Next reviews"
+                    >
+                        <ChevronRight size={20} />
+                    </button>
+                </div>
             </div>
         </section>
     )
 }
 
-// Separate component for each review card with its own state
+// Separate component for each review card
 const ReviewCard = ({ story }) => {
     const [isExpanded, setIsExpanded] = useState(false)
     const [showButton, setShowButton] = useState(false)
-    const textRef = React.useRef(null)
 
-    // Character limit for truncated view
     const CHAR_LIMIT = 120
 
-    // Check if review text exceeds limit
-    React.useEffect(() => {
+    useEffect(() => {
         if (story.review && story.review.length > CHAR_LIMIT) {
             setShowButton(true)
         }
@@ -78,14 +88,6 @@ const ReviewCard = ({ story }) => {
 
     const toggleExpand = () => {
         setIsExpanded(!isExpanded)
-    }
-
-    const getDisplayText = () => {
-        if (!story.review) return ""
-        if (isExpanded) return story.review
-        return story.review.length > CHAR_LIMIT
-            ? story.review.substring(0, CHAR_LIMIT) + "..."
-            : story.review
     }
 
     return (
@@ -120,7 +122,7 @@ const ReviewCard = ({ story }) => {
             <div className='flex-1 flex flex-col'>
                 <div className="flex items-center text-lg mt-2">
                     {[1, 2, 3, 4, 5].map((star) => {
-                        const rating = Number(story?.rating || 0);
+                        const rating = Number(story?.rating || 0)
 
                         return (
                             <span key={star}>
@@ -132,14 +134,12 @@ const ReviewCard = ({ story }) => {
                                     <FaRegStar className="text-[#D9C7B8] text-sm" />
                                 )}
                             </span>
-                        );
+                        )
                     })}
                 </div>
 
                 <p
-                    className={`text-[#7C5A4F] italic text-[14px] mt-2 font-medium ${!isExpanded
-                        ? "line-clamp-4 min-h-[80px]"
-                        : ""
+                    className={`text-[#7C5A4F] italic text-[14px] mt-2 font-medium ${!isExpanded ? "line-clamp-4 min-h-[80px]" : ""
                         }`}
                 >
                     "{story.review}"

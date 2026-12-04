@@ -18,7 +18,7 @@ const Expert = () => {
     }, [dispatch])
     
     return (
-        <section className=' bg-[#f8ede1] pb-5'>
+        <section className=' bg-[#FDF6EC] pb-3'> 
             <div className='max-w-4xl mx-auto text-center px-5'>
                 <h1 className='font-bold text-black text-[20px] md:text-[36px] pt-5'>
                     Guidance from the <span className='text-[#6B0F0F]'>Best Mentors</span>
@@ -56,7 +56,7 @@ const Expert = () => {
                 >
                     {faculties?.map((expert) => (
                         <SwiperSlide key={expert.id}>
-                            <div className='h-[390px] rounded-2xl transition-all duration-300 group font-semibold mt-1 overflow-hidden shadow-sm hover:shadow-md hover:shadow-[#6B0F0F]/20 flex flex-col'>
+                            <div className='h-[390px] rounded-2xl border border-[#f3dfca] transition-all duration-300 group font-semibold mt-1 overflow-hidden shadow-sm hover:shadow-sm hover:shadow-[#6B0F0F]/20 flex flex-col'>
                                 <div className='overflow-hidden'>
                                     <img
                                         src={expert.image}

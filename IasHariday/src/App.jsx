@@ -19,6 +19,7 @@ import Mentors from './Pages/Mentors'
 import RoadMap from './Pages/RoadMap'
 import CarrerPage from './Pages/CarrerPage'
 import CarrerForm from './Pages/CarrerForm'
+import Gallery from './Pages/Gallery'
 
 function App() {
 
@@ -34,6 +35,7 @@ function App() {
           <Route path="/blog" element={<Blog />} />
           <Route path="/about" element={<About />} />
           <Route path="/mentor" element={<Mentors />} />
+          <Route path="/gallery" element={<Gallery />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/upsc-roadmap" element={<RoadMap />} />
           <Route path="/privacy" element={<Privacy />} />

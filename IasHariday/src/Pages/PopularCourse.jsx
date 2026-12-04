@@ -1,24 +1,21 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect } from 'react';
 import { motion } from "framer-motion";
 import { Link, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from "react-redux";
 import { getAllCourses } from '../Redux/Slicer/courseSlice';
-import { FaStar, FaStarHalfAlt, FaRegStar } from "react-icons/fa";
 import { ArrowRight } from "lucide-react";
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation } from 'swiper/modules';
 
-// Import Swiper styles
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/autoplay';
 
 const PopularCourse = () => {
+    const navigate = useNavigate();
+    const dispatch = useDispatch();
 
-    const navigate = useNavigate()
-    const dispatch = useDispatch()
-
-    const { courses } = useSelector((state) => state.course)
+    const { courses } = useSelector((state) => state.course);
 
     useEffect(() => {
         dispatch(getAllCourses());
@@ -29,8 +26,9 @@ const PopularCourse = () => {
             {/* Heading */}
             <div className='text-center max-w-3xl mx-auto'>
                 <h1 className='text-2xl sm:text-[30px] md:text-[36px] font-bold'>
-                    Empowering Future <span className='text-[#6B0F0F]'> Civil Servants</span>
+                    Empowering Future <span className='text-[#6B0F0F]'>Civil Servants</span>
                 </h1>
+
                 <p className='text-[#6B0F0F] mt-2 text-[10px] sm:text-base'>
                     Expert guidance and quality resources to help you crack the UPSC examination.
                 </p>
@@ -38,6 +36,7 @@ const PopularCourse = () => {
 
             <div className="flex items-center justify-between mt-2">
                 <div></div>
+
                 <Link
                     to="/courses"
                     className="relative w-fit text-[#846458] font-semibold hover:text-[#6B0F0F]
@@ -47,7 +46,10 @@ const PopularCourse = () => {
                     hover:after:w-full transition-all duration-300 flex items-center gap-1 group"
                 >
                     View All
-                    <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
+                    <ArrowRight
+                        size={18}
+                        className="transition-transform duration-300 group-hover:translate-x-1"
+                    />
                 </Link>
             </div>
 
@@ -100,7 +102,9 @@ const PopularCourse = () => {
                     className="popular-course-slider"
                 >
                     {courses?.map((course, index) => (
-                        <SwiperSlide key={course._id}>
+                        <SwiperSlide
+                            key={course?._id || `course-${index}`}
+                        >
                             <motion.div
                                 onClick={() => navigate(`/course/${course._id}`)}
                                 initial={{ opacity: 0, y: 40 }}
@@ -115,47 +119,34 @@ const PopularCourse = () => {
                                     y: -6,
                                     transition: { duration: 0.2 },
                                 }}
-                                className="bg-[#FFFAF3] rounded-3xl overflow-hidden 
-                                shadow-sm hover:shadow-md hover:shadow-[#6B0F0F]/20
-                                flex flex-col cursor-pointer h-full"
+                                className="bg-[#FFFAF3] rounded-3xl overflow-hidden
+                                shadow-sm hover:shadow-sm hover:shadow-[#6B0F0F]/20
+                                flex flex-col cursor-pointer h-full w-full"
                             >
-                                <div className="w-full h-[180px] overflow-hidden flex-shrink-0">
+                                {/* Image */}
+                                <div className="w-full h-[200px] overflow-hidden flex-shrink-0">
                                     <img
-                                        src={course.image}
-                                        alt={course.title}
+                                        src={course?.image || "/placeholder-course.jpg"}
+                                        alt={course?.title || "Course"}
                                         className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                                     />
                                 </div>
-                                <div className='flex items-center justify-between border-[#E7D8CC] md:px-3 px-2 mt-2'>
-                                    <div className='flex items-center gap-1'>
-                                        <div className='flex items-center'>
-                                            {[1, 2, 3, 4, 5].map((star) => {
-                                                const rating = Number(course.average_rating || 0);
-                                                if (rating >= star) return <FaStar key={star} className='text-[#D4A017] text-sm' />;
-                                                if (rating >= star - 0.5) return <FaStarHalfAlt key={star} className='text-[#D4A017] text-sm' />;
-                                                return <FaRegStar key={star} className='text-[#D9C7B8] text-sm' />;
-                                            })}
-                                        </div>
-                                        <span className='font-semibold text-[#6B0F0F] text-sm'>
-                                            {Number(course.average_rating || 0).toFixed(1)}
-                                        </span>
-                                    </div>
-                                    <div className='bg-[#FFF4EA] border border-[#F1DED0] px-1.5 py-1 rounded-xl flex items-center gap-1 shadow-sm'>
-                                        <span className='text-xs font-medium uppercase tracking-wide text-[#B08968] block md:hidden'>Start :</span>
-                                        <span className='text-xs font-bold text-[#6B0F0F]'>
-                                            {new Date(course.batch_start).toLocaleDateString("en-GB", {
-                                                day: "2-digit",
-                                                month: "short",
-                                                year: "numeric",
-                                            })}
-                                        </span>
-                                    </div>
-                                </div>
-                                <div className="p-4 flex flex-col flex-1 -mt-2">
-                                    <h2 className="text-lg font-bold text-[#6B0F0F] line-clamp-2 min-h-[56px]">{course.title}</h2>
-                                    <p className="text-[#7C5A4F] mt-1 text-sm leading-relaxed line-clamp-2 min-h-[40px]">{course.description}</p>
+
+                                {/* Content */}
+                                <div className="p-4 flex flex-col flex-1">
+                                    <h2 className="text-lg font-bold text-[#6B0F0F] leading-7 line-clamp-1">
+                                        {course?.title}
+                                    </h2>
+
+                                    <p className="text-[#7C5A4F] mt-1 text-sm leading-relaxed line-clamp-2">
+                                        {course?.description}
+                                    </p>
+
                                     <div className="mt-auto pt-5">
-                                        <Link to={`/course/${course._id}`}>
+                                        <Link
+                                            to={`/course/${course._id}`}
+                                            onClick={(e) => e.stopPropagation()}
+                                        >
                                             <button className="bg-[#6B0F0F] text-white px-9 py-3 rounded-full hover:bg-[#571010] transition w-full">
                                                 Explore
                                             </button>
@@ -166,25 +157,39 @@ const PopularCourse = () => {
                         </SwiperSlide>
                     ))}
                 </Swiper>
-
-                {/* Custom Navigation Buttons */}
-
             </div>
 
             <style jsx>{`
                 .popular-course-slider {
                     padding: 10px 5px;
                 }
+
+                .popular-course-slider .swiper-wrapper {
+                    align-items: stretch;
+                }
+
+                .popular-course-slider .swiper-slide {
+                    height: auto;
+                    display: flex;
+                    align-items: stretch;
+                }
+
+                .popular-course-slider .swiper-slide > div {
+                    width: 100%;
+                }
+
                 .popular-course-slider .swiper-button-prev::after,
                 .popular-course-slider .swiper-button-next::after {
                     display: none;
                 }
+
                 @media (max-width: 640px) {
                     .swiper-button-prev,
                     .swiper-button-next {
                         display: none !important;
                     }
                 }
+
                 @media (min-width: 641px) {
                     .swiper-button-prev,
                     .swiper-button-next {
@@ -193,7 +198,7 @@ const PopularCourse = () => {
                 }
             `}</style>
         </section>
-    )
-}
+    );
+};
 
-export default PopularCourse
+export default PopularCourse;

@@ -92,7 +92,7 @@ const Faq = () => {
                             {faqData.map((item, index) => (
                                 <div
                                     key={index}
-                                    className="bg-white rounded-2xl shadow-md overflow-hidden transition-all duration-300"
+                                    className="bg-white rounded-2xl shadow-sm overflow-hidden transition-all duration-300"
                                 >
                                     {/* Question */}
                                     <button

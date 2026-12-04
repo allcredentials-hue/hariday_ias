@@ -13,9 +13,9 @@ const About = () => {
     <div className="mt-2 max-w-6xl mx-auto px-5 md:px-6 mb-5 lg:px-[120px]">
 
       <div className="pt-1 md:pt-4">
-        <h1 className="text-center text-lg sm:text-xl md:text-4xl font-bold text-[#6B0F0F] mb-8 md:mb-24">
-          Leading with Integrity :
-          <span className="text-[#6B0F0F]">
+        <h1 className="text-center text-lg sm:text-xl md:text-4xl font-bold text-black mb-8 md:mb-24">
+          Leading with <span className='text-[#6B0F0F]'>INTEGRITY</span> :
+          <span className="text-black">
             {" "}A Message from the Director
           </span>
         </h1>
@@ -168,55 +168,6 @@ const About = () => {
 
         </div>
       </div>
-
-      <div className='mt-12'>
-        <div className="flex flex-col lg:flex-row gap-8">
-
-          {/* Vision */}
-          <div className="w-full lg:w-1/2 p-6 rounded-2xl border border-[#F1E2C7] shadow-sm hover:shadow-sm hover:shadow-[#6B0F0F] transition-all duration-500 hover:scale-[1.02] bg-[#FFFAF3]">
-
-            <div className="flex items-center gap-4 mb-4">
-              <div className="bg-[#6B0F0F] p-2 rounded-full text-white text-2xl">
-                <HiOutlineLightBulb />
-              </div>
-
-              <h2 className="text-3xl font-bold text-[#6B0F0F]">
-                Our Vision
-              </h2>
-            </div>
-
-            <p className="text-[#7C5A4F] leading-relaxed">
-              Our vision is to become one of India’s most trusted and respected
-              platforms for UPSC  Exam preparation by shaping
-              future leaders who will contribute positively to society and nation-building.
-
-            </p>
-          </div>
-
-          {/* Mission */}
-          <div className="w-full lg:w-1/2 p-6 rounded-2xl shadow-sm border border-[#F1E2C7] hover:shadow-sm hover:shadow-[#6B0F0F] transition-all duration-500 hover:scale-[1.02] bg-[#FFFAF3]">
-
-            <div className="flex items-center gap-4 mb-4">
-              <div className="bg-[#6B0F0F] p-2 rounded-full text-white text-2xl">
-                <GoGoal />
-              </div>
-
-              <h2 className="text-3xl font-bold text-[#6B0F0F] ">
-                Our Mission
-              </h2>
-            </div>
-
-            <p className="text-[#7C5A4F] leading-relaxed">
-              Our mission is to provide accessible, affordable, and result-oriented
-              education through innovative teaching methods, expert mentorship,
-              and a student-centric approach. We aim to empower aspirants with
-              the knowledge, strategy.
-            </p>
-          </div>
-
-        </div>
-      </div>
-
     </div>
   );
 };
